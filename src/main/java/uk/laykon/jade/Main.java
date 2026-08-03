@@ -14,6 +14,8 @@ public final class Main extends JavaPlugin {
         instance = this;
         JRegistrar.registerAll(this, "uk.laykon.jade");
 
+        //!Currently unused, held for future possible mod support?
+        //!The idea of this is to send server debug / statistic and such directly to the client to handle clientside
         getServer().getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
         ManualRecipies.register();
     }
