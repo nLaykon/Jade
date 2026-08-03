@@ -1,16 +1,29 @@
 package uk.laykon.jade;
 
+import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
+import uk.laykon.jade.autoreg.JRegistrar;
+import uk.laykon.jade.recipes.ManualRecipies;
 
 public final class Main extends JavaPlugin {
+    private static Main instance;
+    private static final String CHANNEL = "jade:client_data";
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
+        instance = this;
+        JRegistrar.registerAll(this, "uk.laykon.jade");
+
+        getServer().getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
+        ManualRecipies.register();
     }
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+        HandlerList.unregisterAll(this);
+    }
+
+    public static Main getInstance() {
+        return instance;
     }
 }
