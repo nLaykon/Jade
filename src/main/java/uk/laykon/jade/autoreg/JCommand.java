@@ -10,11 +10,13 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface JCommand {
+    //Command name
     String[] value();
     String description() default "";
     String usage() default "";
     String permission() default "";
     String permissionMessage() default "";
     String[] aliases() default {};
+    //Who can run the command, Options: ANY, PLAYER, CONSOLE
     CommandSource source() default CommandSource.ANY;
 }
