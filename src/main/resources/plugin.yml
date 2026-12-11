@@ -3,7 +3,7 @@ description: $description
 version: '${version}'
 
 main: uk.laykon.jade.Main
-api-version: '26.1'
+api-version: '1.21'
 load: STARTUP
 
 authors: [ Laykon ]
